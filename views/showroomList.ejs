@@ -1,0 +1,30 @@
+<% layout('boilerplate') %>
+
+<div class="container mt-5">
+  <h2 class="fw-bold text-center mb-4">Showroom Details</h2>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped">
+      <thead class="table-dark text-center">
+        <tr>
+          <th>Showroom ID</th>
+          <th>Name</th>
+          <th>Address</th>
+          <th>Contact No</th>
+          <th>Manager Name</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% showrooms.forEach(showroom => { %>
+          <tr class="text-center">
+            <td><%= showroom.showroom_id %></td>
+            <td><%= showroom.name %></td>
+            <td><%= showroom.address %></td>
+            <td><%= showroom.contact_no %></td>
+            <td><%= showroom.manager_name %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>

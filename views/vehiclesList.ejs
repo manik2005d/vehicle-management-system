@@ -1,0 +1,54 @@
+<% layout('boilerplate') %>
+
+<div class="container mt-5">
+  <h2 class="fw-bold text-center mb-4">Available Vehicles</h2>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped table-hover">
+      <thead class="table-dark text-center">
+        <tr>
+          <th>Vehicle ID</th>
+          <th>Cost (₹)</th>
+          <th>No. Plate</th>
+          <th>Car Type</th>
+          <th>Model</th>
+          <th>Brand</th>
+          <th>Year</th>
+          <th>Colour</th>
+          <th>Fuel Type</th>
+          <th>Mileage</th>
+          <th>Seats</th>
+          <th>Pollution Control</th>
+          <th>Safety Rating</th>
+          <th>Showroom ID</th>
+          <th>Showroom Name</th>
+          <th>Insurance ID</th>
+          <th>Insurance Bank</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% vehicles.forEach(vehicle => { %>
+          <tr class="text-center">
+            <td><%= vehicle.vehicle_id %></td>
+            <td>₹<%= vehicle.cost.toLocaleString() %></td>
+            <td><%= vehicle.no_plate %></td>
+            <td><%= vehicle.car_type %></td>
+            <td><%= vehicle.model %></td>
+            <td><%= vehicle.brand %></td>
+            <td><%= vehicle.mfg_year %></td>
+            <td><%= vehicle.colour %></td>
+            <td><%= vehicle.fuel_type %></td>
+            <td><%= vehicle.mileage %> km/l</td>
+            <td><%= vehicle.seating_capacity %></td>
+            <td><%= vehicle.pollution_control %></td>
+            <td>⭐ <%= vehicle.safety_rating %>/5</td>
+            <td><%= vehicle.showroom_id %></td>
+            <td><%= vehicle.showroom_name %></td>
+            <td><%= vehicle.insurance_id %></td>
+            <td><%= vehicle.insurance_bank %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>

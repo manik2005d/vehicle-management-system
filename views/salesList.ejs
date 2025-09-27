@@ -1,0 +1,36 @@
+<% layout('boilerplate') %>
+
+<div class="container mt-5">
+  <h2 class="fw-bold text-center mb-4">Sales Records</h2>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped table-hover">
+      <thead class="table-dark text-center">
+        <tr>
+          <th>Sale ID</th>
+          <th>Date of Sale</th>
+          <th>Target Price (₹)</th>
+          <th>Quantity</th>
+          <th>Vehicle ID</th>
+          <th>Brand</th>
+          <th>Model</th>
+          <th>Number Plate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% sales.forEach(sale => { %>
+          <tr class="text-center">
+            <td><%= sale.sale_id %></td>
+            <td><%= sale.date_of_sale.toISOString().split('T')[0] %></td>
+            <td>₹<%= sale.target_price.toLocaleString() %></td>
+            <td><%= sale.quantity %></td>
+            <td><%= sale.vehicle_id %></td>
+            <td><%= sale.brand %></td>
+            <td><%= sale.model %></td>
+            <td><%= sale.no_plate %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>

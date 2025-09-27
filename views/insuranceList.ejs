@@ -1,0 +1,32 @@
+<% layout('boilerplate') %>
+
+<div class="container mt-5">
+  <h2 class="fw-bold text-center mb-4">Insurance Details</h2>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped">
+      <thead class="table-dark text-center">
+        <tr>
+          <th>Insurance ID</th>
+          <th>Start Date</th>
+          <th>Duration (months)</th>
+          <th>Expiry Date</th>
+          <th>Bank Name</th>
+          <th>Issued Family Members</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% insurances.forEach(insurance => { %>
+          <tr class="text-center">
+            <td><%= insurance.insurance_id %></td>
+            <td><%= insurance.start_date.toISOString().split('T')[0] %></td>
+            <td><%= insurance.duration %></td>
+            <td><%= insurance.expiry_date.toISOString().split('T')[0] %></td>
+            <td><%= insurance.bank_name %></td>
+            <td><%= insurance.issued_family_members %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>

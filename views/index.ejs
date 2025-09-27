@@ -1,0 +1,38 @@
+<% layout('boilerplate') %>
+
+<div class="container mt-5">
+  <h1 class="fw-bold text-center mb-4">Available Vehicles</h1>
+  <div class="row g-4">
+    <% vehicles.forEach(vehicle => { %>
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title"><%= vehicle.brand %> <%= vehicle.model %></h5>
+            <h6 class="card-subtitle mb-2 text-muted"><%= vehicle.car_type %> | <%= vehicle.colour %></h6>
+            
+            <ul class="list-group list-group-flush mt-3">
+              <li class="list-group-item"><strong>Cost:</strong> ₹<%= vehicle.cost.toLocaleString() %></li>
+              <li class="list-group-item"><strong>No. Plate:</strong> <%= vehicle.no_plate %></li>
+              <li class="list-group-item"><strong>Year:</strong> <%= vehicle.mfg_year %></li>
+              <li class="list-group-item"><strong>Fuel:</strong> <%= vehicle.fuel_type %></li>
+              <li class="list-group-item"><strong>Mileage:</strong> <%= vehicle.mileage %> km/l</li>
+              <li class="list-group-item"><strong>Seats:</strong> <%= vehicle.seating_capacity %></li>
+              <li class="list-group-item"><strong>Pollution Control:</strong> <%= vehicle.pollution_control %></li>
+              <li class="list-group-item"><strong>Safety Rating:</strong> ⭐ <%= vehicle.safety_rating %>/5</li>
+              
+              <% if (vehicle.showroom_name) { %>
+                <li class="list-group-item"><strong>Showroom:</strong> <%= vehicle.showroom_name %></li>
+              <% } %>
+              <% if (vehicle.bank_name) { %>
+                <li class="list-group-item"><strong>Insurance:</strong> <%= vehicle.bank_name %></li>
+              <% } %>
+            </ul>
+          </div>
+          <div class="card-footer text-center">
+            <a href="/regVehicle/<%= vehicle.vehicle_id %>" class="btn btn-success w-100">Register Vehicle</a>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</div>

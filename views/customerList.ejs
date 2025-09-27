@@ -1,0 +1,44 @@
+<% layout('boilerplate') %>
+
+<div class="container mt-5">
+  <h2 class="fw-bold text-center mb-4">Customer Records</h2>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped table-hover">
+      <thead class="table-dark text-center">
+        <tr>
+          <th>Customer ID</th>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Email</th>
+          <th>Address</th>
+          <th>Driving License</th>
+          <th>Aadhaar No</th>
+          <th>Test Drive</th>
+          <th>Vehicle ID</th>
+          <th>Vehicle Brand</th>
+          <th>Vehicle Model</th>
+          <th>Number Plate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% customers.forEach(c => { %>
+          <tr class="text-center">
+            <td><%= c.customer_id %></td>
+            <td><%= c.name %></td>
+            <td><%= c.phone %></td>
+            <td><%= c.email %></td>
+            <td><%= c.address %></td>
+            <td><%= c.driving_license %></td>
+            <td><%= c.adhaar_no %></td>
+            <td><%= c.test_drive %></td>
+            <td><%= c.vehicle_id %></td>
+            <td><%= c.brand %></td>
+            <td><%= c.model %></td>
+            <td><%= c.no_plate %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
